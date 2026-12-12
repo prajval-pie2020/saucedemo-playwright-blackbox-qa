@@ -9,6 +9,7 @@ export class InventoryLocators {
   readonly itemNames = () => this.page.getByTestId('inventory-item-name');
   readonly itemPrices = () => this.page.getByTestId('inventory-item-price');
   readonly cartBadge = () => this.page.getByTestId('shopping-cart-badge');
+  readonly shoppingCartBadge = () => this.cartBadge();
   readonly cartLink = () => this.page.getByTestId('shopping-cart-link');
   readonly burgerMenuButton = () => this.page.getByRole('button', { name: 'Open Menu' });
   readonly logoutLink = () => this.page.getByTestId('logout-sidebar-link');

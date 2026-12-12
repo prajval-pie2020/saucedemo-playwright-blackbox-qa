@@ -23,6 +23,18 @@ export class InventoryPage {
     return rawPrices.map((text) => Number(text.replace('$', '').trim()));
   }
 
+  async getRenderedPrices(): Promise<number[]> {
+    return this.getProductPrices();
+  }
+
+  async getCartBadgeCount(): Promise<number> {
+    if ((await this.locators.cartBadge().count()) === 0) {
+      return 0;
+    }
+    const text = await this.locators.cartBadge().innerText();
+    return Number(text.trim());
+  }
+
   async addProductToCart(productName: string): Promise<void> {
     await this.locators.addToCartButtonFor(productName).click();
   }
