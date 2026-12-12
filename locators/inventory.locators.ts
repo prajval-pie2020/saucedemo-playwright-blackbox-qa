@@ -8,11 +8,23 @@ export class InventoryLocators {
   readonly inventoryItems = () => this.page.getByTestId('inventory-item');
   readonly itemNames = () => this.page.getByTestId('inventory-item-name');
   readonly itemPrices = () => this.page.getByTestId('inventory-item-price');
-  readonly shoppingCartLink = () => this.page.getByTestId('shopping-cart-link');
-  readonly shoppingCartBadge = () => this.page.getByTestId('shopping-cart-badge');
+  readonly cartBadge = () => this.page.getByTestId('shopping-cart-badge');
+  readonly cartLink = () => this.page.getByTestId('shopping-cart-link');
+  readonly burgerMenuButton = () => this.page.getByRole('button', { name: 'Open Menu' });
+  readonly logoutLink = () => this.page.getByTestId('logout-sidebar-link');
+  readonly resetAppStateLink = () => this.page.getByTestId('reset-sidebar-link');
 
-  readonly itemCardByName = (productName: string) =>
+  readonly productCardByName = (productName: string) =>
     this.inventoryItems().filter({
       has: this.page.getByTestId('inventory-item-name').filter({ hasText: productName }),
     });
+
+  readonly productTitleLinkByName = (productName: string) =>
+    this.page.getByTestId('inventory-item-name').filter({ hasText: productName });
+
+  readonly addToCartButtonFor = (productName: string) =>
+    this.productCardByName(productName).getByRole('button', { name: 'Add to cart' });
+
+  readonly removeButtonFor = (productName: string) =>
+    this.productCardByName(productName).getByRole('button', { name: 'Remove' });
 }

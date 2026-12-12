@@ -10,26 +10,42 @@ export class InventoryPage {
     this.locators = new InventoryLocators(page);
   }
 
-  async sortBy(option: SortOption) {
+  async sortBy(option: SortOption): Promise<void> {
     await this.locators.sortDropdown().selectOption(option);
   }
 
-  async getRenderedPrices(): Promise<number[]> {
-    const rawPrices = await this.locators.itemPrices().allTextContents();
-    return rawPrices.map((text) => Number(text.replace(/[^0-9.]/g, '')));
+  async getProductNames(): Promise<string[]> {
+    return this.locators.itemNames().allInnerTexts();
   }
 
-  async addProductToCart(productName: string) {
-    const card = this.locators.itemCardByName(productName);
-    await card.getByRole('button', { name: 'Add to cart' }).click();
+  async getProductPrices(): Promise<number[]> {
+    const rawPrices = await this.locators.itemPrices().allInnerTexts();
+    return rawPrices.map((text) => Number(text.replace('$', '').trim()));
   }
 
-  async removeProductFromCart(productName: string) {
-    const card = this.locators.itemCardByName(productName);
-    await card.getByRole('button', { name: 'Remove' }).click();
+  async addProductToCart(productName: string): Promise<void> {
+    await this.locators.addToCartButtonFor(productName).click();
   }
 
-  async openCart() {
-    await this.locators.shoppingCartLink().click();
+  async removeProductFromCart(productName: string): Promise<void> {
+    await this.locators.removeButtonFor(productName).click();
+  }
+
+  async openProductDetails(productName: string): Promise<void> {
+    await this.locators.productTitleLinkByName(productName).click();
+  }
+
+  async openCart(): Promise<void> {
+    await this.locators.cartLink().click();
+  }
+
+  async resetAppState(): Promise<void> {
+    await this.locators.burgerMenuButton().click();
+    await this.locators.resetAppStateLink().click();
+  }
+
+  async logout(): Promise<void> {
+    await this.locators.burgerMenuButton().click();
+    await this.locators.logoutLink().click();
   }
 }
