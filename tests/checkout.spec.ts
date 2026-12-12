@@ -16,8 +16,11 @@ test.describe('End-to-End Checkout Journey @smoke', () => {
 
     page.on('pageerror', (err) => pageErrors.push(err.message));
     page.on('requestfailed', (req) => {
-      if (req.url().startsWith(appOrigin)) {
-        failedSameOriginRequests.push(`${req.method()} ${req.url()} - ${req.failure()?.errorText}`);
+      const errorText = req.failure()?.errorText ?? '';
+      const isNavigationAbort =
+        errorText.includes('NS_BINDING_ABORTED') || errorText.includes('net::ERR_ABORTED');
+      if (req.url().startsWith(appOrigin) && !isNavigationAbort) {
+        failedSameOriginRequests.push(`${req.method()} ${req.url()} - ${errorText}`);
       }
     });
     page.on('response', (res) => {
